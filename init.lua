@@ -441,6 +441,7 @@ do
   vim.pack.add {
     gh 'ellisonleao/gruvbox.nvim',
     gh 'folke/tokyonight.nvim',
+    { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
   }
   vim.o.background = 'dark' -- 'dark' | 'light'
   require('gruvbox').setup {
@@ -454,7 +455,15 @@ do
     },
   }
 
-  local colorschemes = { 'gruvbox', 'tokyonight-night' }
+  require('rose-pine').setup {
+    variant = 'main', -- matches Noctalia's Rosé Pine (alacritty bg #191724)
+    styles = {
+      italic = false,
+      transparency = true, -- let alacritty's opacity show through
+    },
+  }
+
+  local colorschemes = { 'rose-pine', 'gruvbox', 'tokyonight-night' }
   local colorscheme_state = vim.fn.stdpath 'state' .. '/colorscheme'
 
   local function save_colorscheme(name) vim.fn.writefile({ name }, colorscheme_state) end
